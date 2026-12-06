@@ -13,7 +13,7 @@ Recursion is a pre-alpha React prototype of an IT help desk. It explores how an 
 | Recovery & Continuity | File-recovery and incident-planning flows with separate approval steps |
 | IT BackOffice | Technician customer tree, RMM view, catalog-driven Salt view, case queue, incident timeline, and signal triage |
 
-The application contains no live control backend, tenant authentication service, or vendor integrations. The hosting worker serves static application assets and handles page-route fallback.
+The application contains no live control backend, tenant authentication service, or vendor integrations. The hosting worker and Railway server serve static application assets and handle page-route fallback.
 
 ## Run locally
 
@@ -45,6 +45,7 @@ No API keys or environment credentials are required to run the demo.
 ```bash
 npm run build
 npm run test:sites
+npm run test:railway
 npm audit
 ```
 
@@ -64,6 +65,25 @@ To inspect the built frontend locally:
 npm run preview
 ```
 
+## Railway frontend deployment
+
+Railway uses the root `Dockerfile` to build the Vite frontend and run a dependency-free Node.js static server with `/healthz`. The root `.dockerignore` starts with a deny-all rule and allowlists only the frontend build inputs and `railway/server.mjs`.
+
+That boundary is intentional: `infra/`, `catalog/`, PowerShell, SLS files, tests, private configuration, and Git history do not enter Railway's Docker build context or runtime image. They remain reviewable source in GitHub only.
+
+```bash
+docker build -t recursion-helpdesk-frontend .
+docker run --rm -p 3000:3000 recursion-helpdesk-frontend
+```
+
+Open `http://localhost:3000` or check `http://localhost:3000/healthz`.
+
+## Salt laboratory source
+
+The repository retains a sanitized, disconnected automation lab under `infra/salt` and its allowlisted intent catalog under `catalog/salt`. It includes PowerShell 7.1 observers and Salt SLS states for four read-only Windows readiness checks. This source is not connected to the simulation, contains no credentials or tenant data, and is excluded from Railway.
+
+See [`infra/salt/README.md`](infra/salt/README.md) for the trust boundary, signed request envelope, file-root mapping, and deliberate limits.
+
 ## Source layout
 
 | Path | Purpose |
@@ -75,6 +95,9 @@ npm run preview
 | `scripts/prepare-sites-build.mjs` | Portable hosting package preparation |
 | `tests/sites-worker.test.mjs` | Worker and packaging checks |
 | `.openai/hosting.json` | Hosting manifest |
+| `railway/server.mjs` | Frontend-only Node.js production server |
+| `infra/salt` | Disconnected Salt/SLS/PowerShell laboratory source |
+| `catalog/salt` | Static, read-only intent allowlist |
 
 ## Edition and permissions
 

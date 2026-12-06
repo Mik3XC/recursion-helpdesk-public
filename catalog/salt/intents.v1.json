@@ -1,0 +1,46 @@
+{
+  "version": "1.0",
+  "salt_version": "3008.2",
+  "package_authority": "customer-company",
+  "intents": {
+    "observe.windows.endpoint-baseline.v1": {
+      "enabled": true,
+      "risk": "read-only",
+      "state": "recursion.windows.observe_endpoint_baseline",
+      "timeout_seconds": 120
+    },
+    "observe.windows.winget-readiness.v1": {
+      "enabled": true,
+      "risk": "read-only",
+      "state": "recursion.windows.observe_winget_readiness",
+      "timeout_seconds": 180
+    },
+    "observe.windows.update-readiness.v1": {
+      "enabled": true,
+      "risk": "read-only",
+      "state": "recursion.windows.observe_update_readiness",
+      "timeout_seconds": 180
+    },
+    "observe.windows.restart-readiness.v1": {
+      "enabled": true,
+      "risk": "read-only",
+      "state": "recursion.windows.observe_restart_readiness",
+      "timeout_seconds": 120
+    },
+    "diagnose.windows.nas-search-ordering.v1": {
+      "enabled": false,
+      "risk": "unverified",
+      "state": null
+    },
+    "remediate.windows.company-updates.v1": {
+      "enabled": false,
+      "risk": "unverified",
+      "state": null
+    },
+    "remediate.windows.restart.v1": {
+      "enabled": false,
+      "risk": "unverified",
+      "state": null
+    }
+  }
+}

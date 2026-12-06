@@ -1,0 +1,14 @@
+# Railway receives only the frontend build inputs and the small Node static server.
+# The deny-all rule is intentional: infra/, catalog/, docs, tests, PowerShell, Salt,
+# local configuration, and repository history never enter the Docker build context.
+**
+!Dockerfile
+!.npmrc
+!package.json
+!package-lock.json
+!index.html
+!vite.config.mjs
+!src/
+!src/**
+!railway/
+!railway/server.mjs
