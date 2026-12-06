@@ -3,7 +3,7 @@ import { createServer } from "node:http";
 import { extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const clientRoot = fileURLToPath(new URL("../dist/client/", import.meta.url));
+const clientRoot = resolve(fileURLToPath(new URL("../dist/client/", import.meta.url)));
 
 const contentTypes = new Map([
   [".css", "text/css; charset=utf-8"],

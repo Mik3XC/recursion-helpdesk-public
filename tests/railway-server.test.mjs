@@ -39,6 +39,18 @@ test("serves the built SPA for a page route", async () => {
   assert.match(await response.text(), /<div id="root"><\/div>/);
 });
 
+test("serves the hashed JavaScript referenced by the built HTML", async () => {
+  const pageResponse = await fetch(`${baseUrl}/`);
+  const html = await pageResponse.text();
+  const assetPath = html.match(/<script[^>]+src="([^"]+\.js)"/)?.[1];
+  assert.ok(assetPath, "built HTML should reference a JavaScript asset");
+
+  const assetResponse = await fetch(`${baseUrl}${assetPath}`);
+  assert.equal(assetResponse.status, 200);
+  assert.match(assetResponse.headers.get("content-type"), /^text\/javascript/);
+  assert.ok((await assetResponse.text()).length > 1000);
+});
+
 test("does not turn missing asset requests into HTML", async () => {
   const response = await fetch(`${baseUrl}/assets/missing.js`, {
     headers: { Accept: "*/*" },
