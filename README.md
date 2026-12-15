@@ -99,8 +99,14 @@ See [`infra/salt/README.md`](infra/salt/README.md) for the trust boundary, signe
 | `infra/salt` | Disconnected Salt/SLS/PowerShell laboratory source |
 | `catalog/salt` | Static, read-only intent allowlist |
 
-## Edition and permissions
+## Repository scope
 
 This sanitized edition contains the reviewable UI prototype and its build support. Private planning documents and development history are not included. “Shareable edition” describes its contents; repository visibility is managed separately by the owner.
 
-The project remains proprietary and is not offered under an open-source license. See [LICENSE](LICENSE) for the applicable permissions. Third-party dependencies retain their own licenses. Invited contributors should read [CONTRIBUTING.md](CONTRIBUTING.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines.
+
+## License
+
+Copyright (c) 2026 Michael / Recursion.
+
+Recursion Helpdesk is licensed under the [Apache License, Version 2.0](LICENSE). Third-party dependencies retain their own licenses.

@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "description": "Pre-alpha interaction prototype and architecture documentation for the Recursion autonomous help desk.",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "Apache-2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",

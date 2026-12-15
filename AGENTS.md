@@ -15,7 +15,7 @@ Form and chat input belongs in page state. The query parameters `access=internal
 - `scripts/prepare-sites-build.mjs` and `.openai/hosting.json` define the portable hosting package.
 - `tests/sites-worker.test.mjs` checks worker behavior and required build output.
 
-Preserve the established interface, accessible controls, and separation between customer and technician demonstrations. Keep source edits focused; inspect existing behavior before changing it. Preserve the proprietary license and package publication restrictions unless the owner explicitly requests a change.
+Preserve the established interface, accessible controls, and separation between customer and technician demonstrations. Keep source edits focused; inspect existing behavior before changing it. Preserve the Apache License, Version 2.0 and package publication restrictions unless the owner explicitly requests a change.
 
 ## Verification
 

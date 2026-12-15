@@ -38,6 +38,6 @@ Keep the hosting contract intact: `worker/index.js`, `.openai/hosting.json`, the
 
 Report suspected credentials or private information directly to the owner through an already authorized private channel. Keep sensitive values out of issues, comments, screenshots, and public patches.
 
-## Permissions
+## License
 
-This repository is proprietary. Contribution and redistribution permission comes from the owner and the terms in [LICENSE](LICENSE); repository access alone does not grant an open-source license.
+Recursion Helpdesk is licensed under the [Apache License, Version 2.0](LICENSE). See Section 5 for the terms that apply to contributions.
